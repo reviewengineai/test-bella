@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Bella Rosa — Leave a Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+ 
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  :root {
+    --blush:        #f7ddd8;
+    --blush-deep:   #edb8ae;
+    --rose:         #c9736a;
+    --rose-dark:    #a8524a;
+    --petal:        #fdf0ee;
+    --petal-dark:   #f9e4e0;
+    --text-dark:    #2b1a18;
+    --text-mid:     #7a4a44;
+    --text-soft:    #b07a74;
+    --white:        #fffaf9;
+    --gold:         #d4a96a;
+  }
+ 
+  html, body {
+    min-height: 100%;
+    background: var(--petal);
+    font-family: 'Jost', sans-serif;
+    color: var(--text-dark);
+    -webkit-font-smoothing: antialiased;
+  }
+ 
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 50% at 10% 0%, rgba(237,184,174,0.35) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 60% at 90% 100%, rgba(201,115,106,0.15) 0%, transparent 55%),
+      radial-gradient(ellipse 40% 40% at 50% 50%, rgba(247,221,216,0.2) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+ 
+  .page {
+    position: relative;
+    z-index: 1;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px 56px;
+    gap: 0;
+  }
+ 
+  .petal-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.1s forwards;
+  }
+  .petal {
+    width: 8px; height: 14px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    background: var(--blush-deep);
+    transform-origin: bottom center;
+  }
+  .petal:nth-child(1){ transform: rotate(-35deg); background: var(--rose); opacity: 0.5; }
+  .petal:nth-child(2){ transform: rotate(-15deg); background: var(--blush-deep); opacity: 0.7; }
+  .petal:nth-child(3){ transform: rotate(0deg); background: var(--rose); opacity: 0.9; }
+  .petal:nth-child(4){ transform: rotate(15deg); background: var(--blush-deep); opacity: 0.7; }
+  .petal:nth-child(5){ transform: rotate(35deg); background: var(--rose); opacity: 0.5; }
+ 
+  .brand {
+    text-align: center;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.2s forwards;
+  }
+  .brand-eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 6px;
+  }
+  .brand-name {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    max-width: 240px; /* You can adjust this to make the logo larger or smaller */
+  }
+  .brand-logo {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .brand-name::after {
+    content: '';
+    display: block;
+    width: 60%;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, var(--blush-deep), transparent);
+    margin: 8px auto 0;
+  }
+  .brand-sub {
+    font-size: 11.5px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: var(--text-soft);
+    margin-top: 8px;
+  }
+ 
+  .stars-wrap {
+    text-align: center;
+    margin-bottom: 22px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.35s forwards;
+  }
+  .stars {
+    font-size: 22px;
+    letter-spacing: 6px;
+    color: var(--gold);
+    filter: drop-shadow(0 1px 3px rgba(212,169,106,0.4));
+  }
+  .stars-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    margin-top: 5px;
+    font-weight: 500;
+  }
+ 
+  .card {
+    width: 100%;
+    max-width: 440px;
+    background: var(--white);
+    border: 1px solid rgba(237,184,174,0.6);
+    border-radius: 24px;
+    padding: 28px 24px 24px;
+    box-shadow:
+      0 2px 0px rgba(201,115,106,0.08),
+      0 8px 32px rgba(180,80,70,0.09),
+      inset 0 1px 0 rgba(255,255,255,0.9);
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.45s forwards;
+  }
+  .card::before {
+    content: '✿';
+    position: absolute;
+    top: 12px; right: 16px;
+    font-size: 18px;
+    color: var(--blush-deep);
+    opacity: 0.5;
+    line-height: 1;
+  }
+  .card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--blush), var(--rose), var(--blush-deep), var(--blush));
+    border-radius: 24px 24px 0 0;
+  }
+ 
+  .card-label {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-label::before,
+  .card-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--blush-deep));
+  }
+  .card-label::after {
+    background: linear-gradient(90deg, var(--blush-deep), transparent);
+  }
+ 
+  .review-text {
+    font-family: 'Jost', sans-serif;
+    font-size: 14.5px;
+    font-weight: 400;
+    line-height: 1.8;
+    color: var(--text-dark);
+    min-height: 80px;
+    word-break: break-word;
+    transition: opacity 0.18s ease;
+  }
+  .review-text.fade { opacity: 0; }
+ 
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--blush-deep), transparent);
+    margin: 20px 0;
+  }
+ 
+  .btn-row { display: flex; gap: 10px; }
+ 
+  .btn-cta {
+    flex: 1;
+    padding: 16px 18px;
+    background: linear-gradient(135deg, var(--rose) 0%, var(--rose-dark) 100%);
+    color: #fff;
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    box-shadow: 0 4px 16px rgba(168,82,74,0.35);
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 60%);
+    border-radius: 14px;
+  }
+  .btn-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(168,82,74,0.4); }
+  .btn-cta:active { transform: scale(0.97); }
+  .btn-cta.success {
+    background: linear-gradient(135deg, #6aab78 0%, #4a8a58 100%);
+    box-shadow: 0 4px 16px rgba(74,138,88,0.35);
+  }
+ 
+  .btn-refresh {
+    flex: 0 0 52px;
+    padding: 16px;
+    background: var(--petal-dark);
+    color: var(--rose);
+    border: 1px solid rgba(237,184,174,0.6);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .btn-refresh:hover { background: var(--blush); color: var(--rose-dark); }
+  .btn-refresh:active { transform: scale(0.97); }
+  .btn-refresh svg { transition: transform 0.44s cubic-bezier(.4,2,.55,.9); }
+  .btn-refresh.spinning svg { transform: rotate(360deg); }
+ 
+  .hint {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--text-soft);
+    margin-top: 16px;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    min-height: 18px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.6s forwards;
+  }
+ 
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+ 
+<div class="page">
+ 
+  <div class="petal-row">
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+  </div>
+ 
+  <div class="brand">
+    <div class="brand-eyebrow">Skincare &amp; Wellness Clinic</div>
+    <div class="brand-name">
+        <img src="Bella Rosa CARD.png" alt="Bella Rosa Logo" class="brand-logo">
+    </div>
+    <div class="brand-sub">Varanasi &nbsp;·&nbsp; Raghunath Nagar Colony</div>
+  </div>
+ 
+  <div class="stars-wrap">
+    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+    <div class="stars-label">Share your experience</div>
+  </div>
+ 
+  <div class="card">
+    <div class="card-label">Your Review</div>
+    <div class="review-text" id="reviewText">Loading your review…</div>
+    <div class="divider"></div>
+    <div class="btn-row">
+      <button class="btn-cta" id="btnCopy" onclick="copyAndGo()">Copy &amp; Post on Google</button>
+      <button class="btn-refresh" id="btnRefresh" onclick="refreshReview()" title="Generate new review">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+ 
+  <p class="hint" id="hint">Tap to copy your review, then paste it on Google.</p>
+ 
+</div>
+ 
+<script>
+var reviewLink = "https://search.google.com/local/writereview?placeid=ChIJX4g_IWgzjjkRWyTXnYX49ng";
+
+var VISIT_OPENERS = [
+  "Visited Bella Rosa clinic in Varanasi for the first time last month",
+  "Have been coming to Bella Rosa for the past several months",
+  "Discovered Bella Rosa through a friend's recommendation and I am so glad I did",
+  "Been going to Bella Rosa for almost a year now for my skin treatments",
+  "My sister suggested Bella Rosa and it completely changed my skincare routine",
+  "Finally decided to visit Bella Rosa after seeing their results online",
+  "Came to Bella Rosa with a lot of acne concerns and honestly had no idea what to expect",
+  "Started my skincare journey at Bella Rosa about six months ago",
+  "A colleague told me about Bella Rosa and I booked an appointment the very next day",
+  "Had been struggling with pigmentation for years before finding Bella Rosa",
+  "Was looking for a reliable dermatology clinic in Varanasi and found Bella Rosa",
+  "Tried two other clinics before landing at Bella Rosa, and this was the best decision",
+  "Came for a consultation at Bella Rosa after reading so many good reviews online",
+  "My mother has been visiting Bella Rosa for anti-ageing treatments for months",
+  "Booked an appointment at Bella Rosa on a whim and it turned out to be amazing",
+  "Been battling hair fall for over a year before a friend pointed me to Bella Rosa",
+  "Was skeptical at first but Bella Rosa has completely won me over",
+  "First visited Bella Rosa Varanasi for a HydraFacial and have not looked back since",
+  "Came to Bella Rosa specifically for their HIFU treatment after a lot of research",
+  "Heard Albina ma'am is exceptional at her work, so I booked at Bella Rosa",
+  "Traveled from outside Varanasi specifically to visit Bella Rosa clinic",
+  "My skin had never looked so dull before I found Bella Rosa",
+  "Finally took the plunge and booked my first session at Bella Rosa",
+  "Have been recommending Bella Rosa to everyone in my friend circle",
+  "Visited Bella Rosa for a consultation and ended up booking a full treatment plan",
+  "Was introduced to Bella Rosa by my dermatologist and it has been wonderful",
+  "Came across Bella Rosa while searching for the best skincare clinic in Varanasi",
+  "My cousin dragged me to Bella Rosa for a facial and I have been a regular ever since",
+  "Had been putting off skincare for too long before I finally visited Bella Rosa",
+  "A family friend who visits Bella Rosa convinced me to try and I am grateful she did",
+  "Came to Bella Rosa specifically for their carbon laser peel and loved every bit of it",
+  "Moved to Varanasi recently and Bella Rosa was the first clinic I tried for skin care",
+  "Was referred by three separate people to Bella Rosa, and all three were absolutely right",
+  "Searched everywhere for a reliable skin clinic in Varanasi and Bella Rosa stood out immediately",
+  "Had almost given up on finding good skincare in Varanasi before discovering Bella Rosa",
+  "Booked a slot at Bella Rosa after a close friend showed me her skin transformation results",
+  "Walked in without an appointment and they still accommodated me so warmly at Bella Rosa",
+  "My wedding was approaching and Bella Rosa transformed my skin in just a few months",
+  "Started going to Bella Rosa as a one-time thing and became a loyal regular within weeks",
+  "Have been following Bella Rosa online for months before finally booking and it was worth the wait"
+];
+
+var TREATMENT_OBSERVATIONS = [
+  "The range of treatments available here is truly impressive, from HydraFacials to HIFU and MNRF",
+  "They have the latest equipment including HIFU machines, RF devices, OxyGeneo, and DermaFrac",
+  "The treatment menu covers everything from acne to anti-ageing to hair fall under one roof",
+  "Was amazed to see how well-equipped the clinic is with modern dermatological technology",
+  "The variety of facial treatments available here is unlike anything else I have seen in Varanasi",
+  "They offer PRP for hair growth, GFC therapy, and MNRF facials which are very hard to find locally",
+  "The HIFU treatment here is done with precision and the results were visible within days",
+  "Tried the Korean Glass Mediafacial here and my skin was glowing for weeks afterwards",
+  "The Pico Carbon Laser facial gave me results I was not expecting at all, absolutely stunning",
+  "The DermaFrac facial here is incredibly effective for pigmentation and uneven skin tone",
+  "From scar removal to slimming sessions, the breadth of services here is outstanding",
+  "The OxyGeneo facial was deeply nourishing and my skin felt brand new afterwards",
+  "They use dermatologist-approved products in every treatment which gives real peace of mind",
+  "The tattoo removal service here uses the right technology and is done very carefully",
+  "Every treatment is customized based on your specific skin type and concern, nothing is generic",
+  "The clinic handles everything from basic acne treatment to advanced face lifting",
+  "The Ayurvedic massage session here was deeply relaxing and therapeutic",
+  "Microneedling sessions here are done with great precision and proper aftercare guidance is given",
+  "The RF machine facial is excellent for tightening and the results are very noticeable",
+  "All equipment is properly sterilized and the hygiene standards here are clinic-grade",
+  "The carbon peel laser treatment here is one of the most effective I have experienced anywhere",
+  "Bella Rosa offers combination treatments that are perfectly tailored to each skin type",
+  "The Medi-facial options here are extensive and every single one delivers visible results",
+  "The slimming and body contouring sessions use proper clinical grade devices, not salon tools",
+  "Anti-pigmentation treatments here go beyond surface level and address the root cause properly",
+  "The number of specialized facials available here rivals clinics in much larger cities",
+  "The chemical peel treatments here are calibrated precisely for each individual skin concern",
+  "Scar and stretch mark treatments at Bella Rosa use the right combination of technology and care",
+  "The Under-eye treatment here is one of the best I have tried, results were visible quite quickly",
+  "Skin brightening treatments at Bella Rosa deliver a radiance that lasts for weeks not just days",
+  "The GFC hair treatment protocol at Bella Rosa is thorough and follows the latest clinical methods",
+  "Lip enhancement and lip care treatments here are done with remarkable subtlety and precision",
+  "The combination of OxyGeneo and LED light therapy here is extraordinary for dull tired skin",
+  "Anti-ageing protocols at Bella Rosa are thoughtfully designed and genuinely deliver younger-looking skin",
+  "The hydration boosting treatments here work on a cellular level and the results are long lasting",
+  "Bella Rosa offers full body skin treatments not just facial care which is rare to find in Varanasi"
+];
+
+var RESULTS_OBSERVATIONS = [
+  "Visible results started showing within just two to three sessions which was beyond my expectation",
+  "My acne has reduced drastically after following the treatment plan Albina ma'am designed for me",
+  "The pigmentation I had on my cheeks for years has faded significantly after treatment here",
+  "My hair is noticeably thicker and stronger after the PRP sessions at Bella Rosa",
+  "Skin feels firmer and more lifted after the HIFU treatment here, very satisfied",
+  "The scar on my chin that I was so conscious about is barely visible now after treatment",
+  "My skin tone has evened out beautifully and I get compliments constantly now",
+  "Three sessions of MNRF and the difference in my skin texture is quite remarkable",
+  "Lost several centimeters in the slimming sessions and feel much more confident",
+  "Hair fall has reduced by nearly 70 percent after the GFC therapy here",
+  "My skin has never looked this clear and radiant in my adult life",
+  "The dark spots that bothered me for years have lightened so much after just a few sessions",
+  "Collagen production has visibly improved and my skin feels more elastic and youthful",
+  "Results are gradual but consistent, every session brings a noticeable improvement",
+  "My friends keep asking what I did differently because my skin is glowing so much",
+  "The results have been genuinely transformative, not just surface-level improvements",
+  "My skin texture has improved so dramatically that I rarely need foundation anymore",
+  "Even my husband noticed the improvement in my skin after just three sessions here",
+  "The under-eye darkness I had for years has reduced significantly after treatment",
+  "Breakouts have almost completely stopped and my skin feels balanced and healthy now",
+  "My confidence has genuinely improved since starting treatments at Bella Rosa",
+  "The results here are not temporary, they last and keep improving with each session",
+  "Skin feels so hydrated and plump after every treatment, something I had not felt in years",
+  "Even stubborn hormonal acne responded well to the customized plan here",
+  "Fine lines around my eyes have visibly softened after the anti-ageing treatments",
+  "My scalp is much healthier and the hair quality has improved dramatically",
+  "The open pores that bothered me so much have tightened significantly after treatment",
+  "After years of trying random products, Bella Rosa is the first place that actually fixed my skin",
+  "Skin glow after each session lasts for weeks, which is a true sign of quality treatment",
+  "My oily T-zone is so much more controlled now after the treatments and guidance here",
+  "The redness and sensitivity my skin had has been completely addressed at Bella Rosa",
+  "I look at photos from six months ago and the difference is truly staggering",
+  "My neck and jawline area has lifted and tightened noticeably after the HIFU sessions",
+  "Freckles and sun damage on my face have faded so much that people think I look younger",
+  "Blackheads and whiteheads that were persistent are almost completely gone after treatment",
+  "The improvement in my overall skin health has been both visible and tangible"
+];
+
+var STAFF_OBSERVATIONS = [
+  "Albina ma'am has an exceptional understanding of skin and designs treatment plans that actually work",
+  "The staff is warm, professional, and genuinely caring throughout every session",
+  "Albina ma'am took time to explain every step of the treatment clearly before starting",
+  "The team here makes you feel completely comfortable and never rushes through anything",
+  "The consultation was thorough and they assessed my skin carefully before recommending anything",
+  "Very knowledgeable staff who are updated on the latest dermatological techniques",
+  "Albina ma'am is genuinely skilled at what she does and her attention to detail is remarkable",
+  "The team has a calming presence that makes even first-time clients feel completely at ease",
+  "Every concern I raised was addressed patiently and with real expertise",
+  "The staff never tries to oversell treatments and only recommends what is truly needed",
+  "Albina ma'am's knowledge of skin types and reactions made me trust the process completely",
+  "The entire team is trained, gentle, and very responsive to how your skin is feeling",
+  "They follow up after sessions to check on how your skin is responding",
+  "Got very honest advice here, they told me clearly what would work and what would not",
+  "The level of personalized attention here is something I have not experienced anywhere else",
+  "Albina ma'am is genuinely passionate about her work and it reflects in every session",
+  "The staff remembers your skin history and picks up exactly where they left off every visit",
+  "Never once felt judged about my skin concerns, only understood and genuinely helped",
+  "The team is patient with questions and always explains the science behind every treatment",
+  "Albina ma'am's expertise goes beyond just treatments, she coaches you on overall skin wellness",
+  "The receptionist and support staff are just as warm and professional as the core team",
+  "Every single person at Bella Rosa treats you like a valued guest, not just a client",
+  "Albina ma'am has a gift for making even anxious clients feel safe and looked after",
+  "The team never compromises on quality and always ensures you are comfortable throughout",
+  "Consultation here is genuinely diagnostic, they study your skin before saying anything",
+  "The trust built by the team at Bella Rosa is what keeps clients coming back consistently",
+  "Albina ma'am's honest and direct approach to skincare advice is something I deeply respect",
+  "The staff takes time to explain post-treatment care in detail, which makes a huge difference",
+  "Every recommendation made here is backed by knowledge and experience, not sales targets",
+  "Albina ma'am genuinely cares about the long-term health of your skin, not just quick results"
+];
+
+var HYGIENE_AMBIENCE = [
+  "The clinic is spotlessly clean and maintained to very high standards of hygiene",
+  "The environment is calming, aesthetic, and makes you feel like you are in trusted hands",
+  "Everything from the decor to the cleanliness reflects the professionalism of the clinic",
+  "The atmosphere here is genuinely luxurious and relaxing, you forget you are at a clinic",
+  "Equipment is visibly sterilized and all products used are sealed and premium quality",
+  "The ambience is beautiful, soft lighting, soothing music, and a very welcoming vibe",
+  "The clinic feels like a high-end spa combined with a professional medical facility",
+  "Very neat and tidy space with a serene environment that instantly puts you at ease",
+  "The treatment rooms are private, comfortable, and kept impeccably clean",
+  "This is one of the few clinics in Varanasi that truly maintains five-star hygiene standards",
+  "The cleanliness and organization of Bella Rosa is genuinely a cut above every other clinic I have visited",
+  "Walking into Bella Rosa immediately puts you in a calm and reassured state of mind",
+  "The aesthetic of the clinic is elegant and premium without being intimidating",
+  "Disposables are used properly and sterilization protocols are followed meticulously",
+  "The privacy and comfort offered in the treatment area is thoughtfully designed",
+  "Every corner of the clinic reflects an obsession with cleanliness and order",
+  "The lighting, fragrance, and overall vibe of Bella Rosa is therapeutic in itself",
+  "The waiting area is comfortable and the time between arrival and treatment is minimal",
+  "Bella Rosa has a very premium feel yet remains approachable and warm in its environment",
+  "The clinic layout is thoughtfully designed for both comfort and professional efficiency",
+  "Air quality and ventilation inside the clinic is excellent which adds to the overall comfort",
+  "The overall sensory experience at Bella Rosa from decor to scent to sound is beautifully curated"
+];
+
+var PERSONALIZED_CARE_LINES = [
+  "The treatment plan was completely tailored to my skin type and concerns, nothing was generic",
+  "They take your full skin history into account before recommending any procedure",
+  "Your skin is assessed at every visit and the treatment is adjusted accordingly",
+  "The skincare routine they suggested alongside the treatments has transformed my skin",
+  "They educated me about my own skin type and how to care for it at home as well",
+  "Product recommendations given here are honest, practical, and actually work",
+  "Every session starts with a careful skin assessment which I really appreciate",
+  "The clinic tracks your progress over sessions and adapts the plan as needed",
+  "They do not rush you into expensive treatments, they start with what you actually need",
+  "My combination skin was treated with a very thoughtful customized approach",
+  "The home care regimen they designed for me between sessions made a huge difference",
+  "They consider your lifestyle, diet, and stress levels when creating your skin plan",
+  "Even the smallest detail like seasonal skin changes is factored into the treatment here",
+  "The level of customization at Bella Rosa is what separates it from every other clinic",
+  "Albina ma'am spends real time understanding your skin before recommending anything at all",
+  "The treatment plan is revisited and refined at every visit based on how your skin responds",
+  "They never apply a one-size-fits-all approach here, every client is treated as unique",
+  "My specific skin sensitivities were taken seriously and every product choice was made accordingly",
+  "The attention to individual skin needs here is genuinely exceptional and sets Bella Rosa apart",
+  "They guided me on exactly what to eat, avoid, and apply at home for the best results"
+];
+
+var TRUST_AUTHENTICITY_LINES = [
+  "Only premium, genuine, dermatologist-approved products are used here, no shortcuts",
+  "The trust I have in this clinic has been earned session by session through consistent results",
+  "Never had any adverse reaction because the products and procedures are handled with real expertise",
+  "The transparency about what each treatment involves built my confidence completely",
+  "Bella Rosa has built its reputation in Varanasi entirely on genuine results and honest care",
+  "All procedures are explained clearly so you always know exactly what is being done",
+  "No hidden charges, no pressure, just honest guidance and quality treatments",
+  "The products used here are the real thing, I verified several of them myself",
+  "Safety is visibly prioritized here above everything else and that gives great peace of mind",
+  "I always leave Bella Rosa feeling that I was treated with complete honesty and care",
+  "The transparency and ethical practice at Bella Rosa is rare and deeply appreciated",
+  "No overselling, no false promises, only what genuinely works for your specific skin",
+  "The fact that results match the promises made during consultation is what builds real trust",
+  "Bella Rosa does not chase trends, they follow evidence-based practice and it shows",
+  "Every ingredient and product used is explained, there are no mysteries in treatment here",
+  "Pricing is honest and fair with no unexpected charges after the session is done",
+  "The integrity of this clinic is reflected in every interaction and every result",
+  "They will tell you honestly if a treatment is not right for you rather than take your money",
+  "The authenticity of care at Bella Rosa is something that cannot be faked and clients can feel it",
+  "Complete confidence in the quality and safety of every procedure I have had here"
+];
+
+var HAIR_CARE_LINES = [
+  "The PRP therapy for hair growth here is done with proper technique and visible results follow",
+  "GFC treatment at Bella Rosa has significantly reduced my hair fall in just a few months",
+  "Dandruff control treatments here addressed the root cause rather than just the symptoms",
+  "The hair care consultation was very detailed and the treatment plan has worked well",
+  "My hairline has improved noticeably after the PRP sessions here, very impressed",
+  "Hair fall was my biggest concern and Bella Rosa addressed it with a complete holistic plan",
+  "The combination of PRP and the recommended hair care routine has restored my confidence",
+  "Scalp health improved dramatically after following their treatment and home care advice",
+  "The hair growth results from GFC treatment at Bella Rosa surprised even me after just months",
+  "Hair texture has improved remarkably and the density is visibly better after treatment",
+  "The scalp treatment here goes beyond surface level and addresses the underlying health of follicles",
+  "Anti-hairfall protocol at Bella Rosa is comprehensive and the results speak for themselves",
+  "My hair was thinning badly before I visited Bella Rosa and now the regrowth is genuinely visible",
+  "The hair analysis done before starting treatment was thorough and helped design the right plan",
+  "Never expected my hair situation to improve this much but Bella Rosa proved me completely wrong",
+  "The post-treatment hair care routine they designed for me has made a lasting difference"
+];
+
+var CLOSING_RECS = [
+  "Highly recommend Bella Rosa to anyone in Varanasi looking for reliable, result-oriented skincare.",
+  "If you are struggling with any skin or hair concern, Bella Rosa should be your first stop.",
+  "Absolutely recommend this clinic to every woman and man who wants real results and genuine care.",
+  "Best skincare clinic in Varanasi without any doubt, the results speak for themselves.",
+  "Will keep coming back and will never stop recommending Bella Rosa to everyone I know.",
+  "Cannot imagine going anywhere else for my skin and hair treatments after finding Bella Rosa.",
+  "A must-visit for anyone who is serious about their skin health and wants professional guidance.",
+  "Strongly recommend Bella Rosa for both specific treatments and overall skin transformation.",
+  "Five stars is not enough, Bella Rosa deserves more for the quality of care they provide.",
+  "The best investment I made for my skin was booking that first appointment at Bella Rosa.",
+  "Do visit once and you will understand why this clinic has such loyal clients in Varanasi.",
+  "100 percent recommended for anyone who wants genuine treatments, real results, and honest advice.",
+  "Bella Rosa has set a benchmark for skincare clinics in Varanasi that others should aspire to.",
+  "Every penny spent at Bella Rosa is worth it, the results are visible and lasting.",
+  "Trust Bella Rosa completely for your skin journey, you will not be disappointed.",
+  "My only regret is not finding Bella Rosa sooner. Highly, highly recommended.",
+  "A hidden gem in Varanasi that deserves to be known by everyone who cares about their skin.",
+  "Bella Rosa has genuinely changed the way I feel about my skin. Grateful and highly recommending.",
+  "If you want a clinic that combines expertise, warmth, and real results, Bella Rosa is the one.",
+  "This is the kind of clinic that restores your faith in professional skincare. Highly recommend.",
+  "Give Bella Rosa one chance and your skin will thank you for years to come.",
+  "Once you experience Bella Rosa you will not settle for anything less anywhere in Varanasi.",
+  "Completely worth the visit, the wait, and every rupee. Bella Rosa delivers every time.",
+  "If Varanasi has a gold standard in skincare, it is undoubtedly Bella Rosa. Highly recommended.",
+  "Book your first appointment at Bella Rosa and watch your skin story completely change.",
+  "Bella Rosa is not just a clinic, it is a complete skin wellness experience. Truly recommended.",
+  "Do not waste time searching elsewhere. Bella Rosa is the answer for genuine skin transformation in Varanasi.",
+  "The quality, honesty, and results here are unmatched. Bella Rosa deserves every five-star review it gets.",
+  "Came once, became a regular, and have referred over a dozen people. That says it all about Bella Rosa.",
+  "Skin confidence I never thought I would have, and Bella Rosa gave it back to me. Highly recommend.",
+  "If you are in Varanasi and serious about your skin, stopping at Bella Rosa is non-negotiable.",
+  "Everything about Bella Rosa earns five stars, the team, the technology, and the results.",
+  "Bella Rosa has made me believe in professional skincare again. Highly and unreservedly recommended.",
+  "An investment in Bella Rosa is an investment in yourself. Best decision I made for my skin.",
+  "Tell your friends, tell your family. Bella Rosa is the best skincare clinic Varanasi has to offer."
+];
+
+var HI_OPENERS = [
+  "Bella Rosa clinic mein pehli baar gayi aur experience bahut accha raha",
+  "Kuch mahino se Bella Rosa se treatment le rahi hoon, results bahut satisfying hain",
+  "Dost ne Bella Rosa suggest kiya tha, bilkul sahi suggestion tha",
+  "Varanasi mein itna accha skin clinic milega ye socha nahi tha, Bella Rosa ne surprise kiya",
+  "Bahut time se pigmentation ki problem thi, tab kisi ne Bella Rosa ka naam liya",
+  "Albina ma'am ke baare mein suna tha bohot, finally appointment li aur ekdum sahi raha",
+  "Hair fall ki problem ke liye Bella Rosa ayi thi, ab bahut fark aa gaya hai",
+  "Naya clinic dhundh rahi thi skin treatment ke liye, Bella Rosa best choice nikli",
+  "Pehle thoda doubt tha lekin Bella Rosa ne poori tarah trust jeeta liya",
+  "Kai saal se skin ki problems thi, Bella Rosa mein sab theek hone laga",
+  "Friends ke kehne par Bella Rosa gayi, unka shukriya ada karna chahungi",
+  "HIFU treatment ke liye kafi research ki thi, Bella Rosa sab se better option laga",
+  "Acne se bahut pareshan thi jab tak Bella Rosa nahi dhundhi",
+  "Varanasi mein bahut jagah gayi skin ke liye, Bella Rosa sabse behtar lagi",
+  "Yahan appointment lena aasan hai aur timing bilkul flexible hai",
+  "Shaadi ke pehle skin theek karni thi, Bella Rosa ne bilkul sahi kaam kiya",
+  "Behen ne recommend kiya Bella Rosa, aur pehle session mein hi fark feel hua",
+  "Instagram par results dekhe aur khud jaake confirm kar li Bella Rosa ki quality",
+  "Varanasi shift hui thi naya shahr mein aur pehla accha clinic Bella Rosa hi mila",
+  "Saalon ki skin problems ka solution ek hi jagah mil gaya, Bella Rosa mein",
+  "Pigmentation, dullness, aur acne teeno ki problem thi, Bella Rosa ne sab handle kiya",
+  "Pehle ghabra rahi thi clinic jaane se lekin Bella Rosa ne bilkul comfortable feel karaya",
+  "Colleague ki skin mein zyada glow dekha, poochha toh Bella Rosa ka naam liya usne",
+  "Ek baar try karne ki soch ke gayi thi, ab regular ban gayi hoon",
+  "Kaafi time se clinic dhundh rahi thi jo genuinely kaam kare, Bella Rosa ne answer diya"
+];
+
+var HI_TREATMENT = [
+  "Yahan itni saari treatments milti hain ek hi jagah, HydraFacial se lekar HIFU tak",
+  "Equipment bilkul latest hai, modern technology se sab kuch kiya jaata hai",
+  "Acne treatment, pigmentation, hair fall sab ke liye alag alag solutions hain yahan",
+  "MNRF facial ne meri skin texture mein bahut fark kiya, bahut satisfied hoon",
+  "PRP therapy ke baad baalon mein clearly thickness aayi hai",
+  "OxyGeneo facial ke baad skin itni fresh aur glowing lagi jitni pehle kabhi nahi",
+  "Korean Glass Mediafacial try ki thi, weeks tak glow raha skin mein",
+  "Pico Carbon Laser facial ka result dekh ke main khud hairan reh gayi",
+  "DermaFrac treatment se uneven skin tone mein bahut improvement aayi",
+  "Sagging skin ke liye face lifting treatment yahan kamaal ka kaam karti hai",
+  "Chemical peel treatment yahan ekdum sahi concentration mein kiya jaata hai",
+  "Under-eye treatment yahan bahut effective hai, results bahut jaldi aate hain",
+  "Anti-ageing treatments ka jo range yahan hai woh Varanasi mein kahi aur nahi milta",
+  "Body slimming sessions bhi try ki hain aur results genuinely impressive hain",
+  "Skin brightening treatment ne meri complexion mein clear difference laaya hai",
+  "GFC hair treatment ka protocol yahan bilkul clinical aur scientific hai",
+  "Lip care aur enhancement yahan bahut subtly aur skillfully kiya jaata hai",
+  "Tattoo removal sessions yahan safe technology se kiye jaate hain aur dhyan rakha jaata hai",
+  "Combination treatments yahan skin type ke hisab se bilkul customize hote hain",
+  "Ayurvedic massage session bhi try ki, bahut deeply relaxing experience tha"
+];
+
+var HI_RESULTS = [
+  "Do teen sessions ke baad hi results dikhne lage jo bahut unexpected tha",
+  "Acne marks jo saalon se the, ab bahut kam ho gaye hain",
+  "Pigmentation itni fade ho gayi hai ki ab makeup ki zaroorat kam pad ti hai",
+  "Baal pehle se kaafi thick aur strong ho gaye hain PRP ke baad",
+  "Skin tighten hui hai aur jawaan lagne lagi hai HIFU ke baad",
+  "Jo daag logo ko nazar aata tha woh ab practically gayab ho gaya hai",
+  "Skin tone ekdum even ho gayi hai aur compliments zyada aane lage hain",
+  "Hair fall jo roz hota tha woh almost 70 percent kam ho gaya GFC ke baad",
+  "Dosto ne poocha kya change kiya tune, skin itni glow kar rahi hai",
+  "Aaj tak itna clear skin kabhi nahi tha, Bella Rosa ne possible kar diya",
+  "Skin ka texture itna smooth ho gaya hai ki foundation bhi ab zaroorat se kam lagti hai",
+  "Fine lines aur wrinkles visibly soft ho gayi hain, bahut khush hoon",
+  "Open pores jo bahut bother karte the, ab kaafi tight ho gaye hain",
+  "Skin itni hydrated aur plump feel hoti hai ab, pehle kabhi aisa nahi tha",
+  "Jawline aur neck area tighten hua hai, log bhi notice karne lage hain",
+  "Breakouts almost band ho gaye hain aur skin balance feel hoti hai ab",
+  "Oily skin ki problem itni control mein aa gayi hai, bahut relief hai",
+  "Results sirf ek do session mein nahi, consistent hote hain aur improve hote rehte hain",
+  "Confidence level genuinely improve hua hai skin clear hone ke baad",
+  "Pehle photo mein jhijhak hoti thi, ab nahi hoti, Bella Rosa ka yeh result hai"
+];
+
+var HI_STAFF = [
+  "Albina ma'am ko skin ki bahut gehra samajh hai aur woh bilkul sahi guidance deti hain",
+  "Staff bahut warm aur professional hai, kabhi bhi uncomfortable feel nahi hua",
+  "Pehle proper skin assessment hoti hai, phir treatment plan banate hain",
+  "Koi bhi sawaal ho, Albina ma'am sabr ke saath samjhati hain",
+  "Yahan koi pressure nahi dete, sirf wahi suggest karte hain jo genuinely zaroori ho",
+  "Staff ne har treatment se pehle poori information di jo bahut helpful tha",
+  "Itni caring team pehle kisi clinic mein nahi mili mujhe",
+  "Har session ke baad follow up karte hain jo bahut responsible approach hai",
+  "Albina ma'am ka experience aur knowledge clearly feel hota hai consultation mein",
+  "Team ka dhairya aur warmth genuinely alag aur special lagti hai",
+  "Koi bhi concern ho, yahan sunte hain aur sach mein helpful hote hain",
+  "Honest advice dete hain, jo kaam nahi karega woh bhi bata dete hain clearly",
+  "Staff ne mujhe ghar par follow karne wala routine bhi bahut carefully samjhaya",
+  "Albina ma'am ki dedication unke kaam mein clearly dikhti hai, bahut passionate hain",
+  "Pehle visit mein hi itna comfortable laga jaise saalon se jaa rahi hoon"
+];
+
+var HI_HYGIENE = [
+  "Clinic bahut neat aur clean hai, hygiene mein koi compromise nahi",
+  "Atmosphere ek luxury spa jaisa lagta hai, relaxing aur soothing environment hai",
+  "Sabhi equipment sterilized hote hain aur products sealed original hote hain",
+  "Bahut comfortable treatment rooms hain aur privacy bhi poori milti hai",
+  "Yahan enter karte hi ek positive energy feel hoti hai, bilkul premium experience hai",
+  "Clinic ki saaf safaai aur maintenance genuinely impressive hai",
+  "Varanasi mein itna well-maintained aur aesthetic clinic bahut rare hai",
+  "Lighting, fragrance, aur overall decor bahut soothing aur welcoming lagta hai",
+  "Treatment ke dauraan complete privacy milti hai jo bahut important hoti hai",
+  "Clinic ki cleanliness aur organization dekh ke hi trust ho jaata hai"
+];
+
+var HI_CLOSE = [
+  "Bella Rosa ko zaroor recommend karungi Varanasi mein skin treatment dhundh rahe sabhi ko.",
+  "Best skin clinic Varanasi mein, koi shak nahi. Results khud bol dete hain.",
+  "5 star bilkul sahi hai, actually aur zyada deserve karti hai Bella Rosa.",
+  "Jo bhi skin ya hair ki problem hai, Bella Rosa se better solution kahin nahi milega.",
+  "Jitna jaldi Bella Rosa mili, kaash itna pehle milti. Highly recommend.",
+  "Paise ka poora paisa wasool hai, results lasting hain aur treatment genuine hai.",
+  "Ek baar aao aur samjho kyun Bella Rosa Varanasi ki best clinic hai.",
+  "Meri taraf se poori recommendation Bella Rosa ko, truly wonderful experience.",
+  "Is clinic ne mera skin ke baare mein confidence wapas diya, bahut grateful hoon.",
+  "Sabhi saheli aur family ko refer kar chuki hoon, aur sab khush hain.",
+  "Bella Rosa ne meri skin ki story bilkul badal di, dil se recommend karti hoon.",
+  "Varanasi mein rehte ho aur skin care karna chahte ho toh Bella Rosa se better koi option nahi.",
+  "Pehli appointment ke baad hi pata chal gaya tha yeh clinic alag hai, aur haan hai.",
+  "Samay aur paisa dono ke hisab se best investment hai Bella Rosa mein treatment.",
+  "Har kisi ko ek baar zaroor try karni chahiye Bella Rosa, results khud bata denge."
+];
+
+var ERR_OPENERS = [
+  "Visited Bella Rosa clenic in Varanasi for the first time last month",
+  "Have been comming to Bella Rosa for the past several months",
+  "Discoverd Bella Rosa through a friend's recomendation and I am so glad I did",
+  "Been going to Bella Rosa for almost a year now for my skin tretments",
+  "My siter suggested Bella Rosa and it completly changed my skincare routine",
+  "Finally desided to visit Bella Rosa after seeing their results online",
+  "Came to Bella Rosa with alot of acne concerns and honestly had no idea what to expect",
+  "Started my skincare jorney at Bella Rosa about six months ago",
+  "A coleague told me about Bella Rosa and I booked an appointment the very next day",
+  "Had been strugling with pigmentation for years before finding Bella Rosa",
+  "Was lookng for a reliable dermatology clinic in Varanasi and found Bella Rosa",
+  "Tryed two other clinics before landing at Bella Rosa, and this was the best decisoin",
+  "Came for a consultaton at Bella Rosa after reading so many good reviews online",
+  "My mother has been visiting Bella Rosa for anti-ageing treatmnts for months",
+  "Was skeptikal at first but Bella Rosa has completely won me over",
+  "Finaly found a clinic in Varanasi that actualy delivers on its promices",
+  "Was recomended Bella Rosa by my freind who had amazing skin transformation there",
+  "Booked my first appointement at Bella Rosa after a lot of hesitaton",
+  "My collegue showed me her skin before and after Bella Rosa and I was completley shocked",
+  "Had almost givn up on finding a good clinic untill someone mentoned Bella Rosa"
+];
+
+var ERR_RESULTS = [
+  "Visable results started showing within just two to three sessions which was beyond my expectaion",
+  "My acne has reduce drastically after following the treatment plan Albina ma'am disigned for me",
+  "The pigmentaton I had on my cheeks for years has faded significently after treatment here",
+  "My hair is noticeably thicker and stronger after the PRP sesions at Bella Rosa",
+  "Skin feels firmer and more lifted after the HIFU treatement here, very satisfied",
+  "The scar on my chin that I was so concious about is barely visble now after treatment",
+  "My skin tone has evened out beautifuly and I get compliments constantely now",
+  "Three sesions of MNRF and the differance in my skin texture is quite remarkble",
+  "Hair fal has reduced by 70 percent and the qualety is so much better",
+  "My freands keep asking what I did diferently because my skin is glowing so much",
+  "Results are gradual but consistant, every sesion brings a noticeble improvement",
+  "The dark spots that bothred me for years have lightend significently",
+  "Skin glow after each sesion lasts for weeks, not just a few days",
+  "Even my husbend noticed the improvment in my skin after just three sesions here",
+  "The breakouts have almost completley stoped since I started treatment at Bella Rosa"
+];
+
+var ERR_CLOSE = [
+  "Higly recommend Bella Rosa to anyone in Varanasi looking for reliable, result-oriented skincare.",
+  "If you are strugling with any skin or hair concern, Bella Rosa should be your first stop.",
+  "Absolutly recommend this clenic to every woman and man who wants real results and genuine care.",
+  "Best skincare clenic in Varanasi without any doubt, the results speek for themselves.",
+  "Will keep comeing back and will never stop recomending Bella Rosa to everyone I know.",
+  "Cannot imagin going anywhere else for my skin and hair treatments after finding Bella Rosa.",
+  "A must-vist for anyone who is serious about their skin health and wants profesional guidance.",
+  "Stongly recommend Bella Rosa for both specific treatments and overall skin transformation.",
+  "Five stars is not enugh, Bella Rosa deserves more for the quality of care they provide.",
+  "The best investement I made for my skin was booking that first appointment at Bella Rosa.",
+  "Do visit once and you will understand why this clenic has such loyel clients in Varanasi.",
+  "100 percent recommnded for anyone who wants genuine treatments, real results, and honest advise.",
+  "Give Bella Rosa one chance and your skin wil thank you for years to come.",
+  "Bella Rosa is truely the best skincare clenic Varanasi has to offer, no dout about it.",
+  "Compleetly worth every rupee, Bella Rosa deliveres real and lasting results every time."
+];
+
+var ONE_LINERS_EN = [
+  "Bella Rosa is the best skincare clinic in Varanasi. Professional staff, genuine treatments, and visible results from the very first few sessions. Highly recommended.",
+  "Been visiting Bella Rosa for six months now and my skin has transformed completely. Albina ma'am is skilled, knowledgeable, and genuinely caring. Cannot recommend enough.",
+  "If you are struggling with acne, pigmentation, hair fall, or any skin concern in Varanasi, Bella Rosa is your answer. They have the expertise, technology, and warmth that makes all the difference.",
+  "Outstanding clinic with the most advanced equipment I have seen in Varanasi. The HIFU treatment and MNRF facial here gave me results I thought were only possible in metro cities.",
+  "Bella Rosa has changed the way I feel about my skin. From the first consultation to ongoing sessions, the care, precision, and expertise here is genuinely world-class.",
+  "A truly premium skincare experience in Varanasi. Clean, well-equipped, staffed by experts who actually listen. Albina ma'am's knowledge is exceptional. Very satisfied.",
+  "The results from my PRP sessions at Bella Rosa have been remarkable. My hair fall has reduced significantly and the quality has improved a lot. Very professional and caring team.",
+  "Tried many clinics in Varanasi but nothing compares to Bella Rosa. The combination of advanced technology, genuine products, and expert care makes this clinic stand out completely.",
+  "My acne scars, which I had struggled with for years, have faded so much after treatment at Bella Rosa. The treatment plan was customized perfectly and the results exceeded my expectations.",
+  "Bella Rosa Varanasi is a gem of a clinic. The ambience is luxurious, the staff is warm, and the treatments deliver real, lasting results. Worth every rupee and every visit.",
+  "Never believed a clinic in Varanasi could give such city-quality results until I visited Bella Rosa. The equipment is top-notch and Albina ma'am truly knows her craft.",
+  "The OxyGeneo facial and Korean Glass facial at Bella Rosa have become my go-to treatments. My skin has never been this hydrated, glowing, and healthy-looking.",
+  "Bella Rosa ticks every box, cleanliness, expertise, genuine products, visible results, and a team that actually cares about your skin journey. Five stars without hesitation.",
+  "Came for a consultation and ended up booking a full treatment plan after seeing how professional and thorough Albina ma'am was. Best decision for my skin.",
+  "From my first visit, I felt in safe hands at Bella Rosa. The thorough skin assessment, tailored treatment, and genuine follow-up care sets this clinic apart from all others.",
+  "The DermaFrac treatment here addressed my pigmentation in ways that no other clinic managed. Results were gradual but very visible and my skin looks years younger.",
+  "Bella Rosa is the kind of clinic that does not just treat your skin, they educate you about it. Left every session understanding my skin better and seeing real improvement.",
+  "The face lifting and tightening treatments at Bella Rosa are exceptionally well done. My skin looks firmer and more youthful after just a few sessions.",
+  "Everything about Bella Rosa is premium, the clinic, the technology, the staff, and above all the results. Best skincare investment I have made in years.",
+  "The slimming sessions at Bella Rosa are surprisingly effective and the team is very motivating and supportive throughout the process. Great results and great experience.",
+  "Albina ma'am at Bella Rosa is in a league of her own when it comes to understanding skin. Every treatment she recommends is precisely what your skin needs. Extraordinary expertise.",
+  "The number of specialized treatments available at Bella Rosa is genuinely unmatched in Varanasi. And the quality of execution for each one is equally impressive.",
+  "My skin was at its worst before I found Bella Rosa. Three months later I look in the mirror and barely recognize how much has changed. Grateful does not begin to cover it.",
+  "The Pico Carbon Laser facial at Bella Rosa is worth every penny. Skin felt refreshed, pores looked tighter, and the glow lasted for weeks. Absolutely no regrets.",
+  "Trust is hard to build with skincare clinics but Bella Rosa has earned mine completely. Genuine products, honest advice, and consistent results. Nothing more you could ask for.",
+  "I drove two hours to visit Bella Rosa and I would do it again without hesitation. The quality of care here is simply not available anywhere closer to where I live.",
+  "Five-star service from the moment you walk in to the moment you walk out. Bella Rosa treats every client like a priority and the results reflect that commitment.",
+  "My skin confidence has gone from zero to everything since starting at Bella Rosa. This clinic has genuinely changed my life and I cannot recommend it strongly enough.",
+  "The transparency at Bella Rosa is what I appreciate most. You know exactly what is being done, why, and what to expect. That kind of honesty is rare and deeply valued.",
+  "Bella Rosa does not just give you a treatment, they give you a skin transformation journey. Every visit builds on the last and the cumulative results are truly remarkable."
+];
+
+var ONE_LINERS_HI = [
+  "Bella Rosa Varanasi ki best skincare clinic hai. Professional staff, genuine treatment aur real results. Koi comparison nahi hai.",
+  "6 mahine ho gaye Bella Rosa mein aa rahi hoon aur meri skin bilkul transform ho gayi hai. Albina ma'am ka kaam kamaal ka hai.",
+  "Acne ho, pigmentation ho, hair fall ho ya koi bhi skin problem, Bella Rosa ka jawaab nahi. Technology, expertise sab hai yahan.",
+  "HIFU aur MNRF treatment ka jo result mila Bella Rosa mein, woh metro cities ke clinics se kam nahi hai. Genuinely impressed.",
+  "Bella Rosa ne mera skin ke baare mein confidence wapas diya hai. Har session ke baad improvement visible hoti hai. Bahut thankful.",
+  "Varanasi mein itna premium clinic experience milega pata nahi tha. Bella Rosa ne expectations se kahi zyada diya.",
+  "PRP sessions ke baad hair fall almost band ho gaya hai. Bella Rosa ki team bahut professional aur caring hai.",
+  "Kaafi clinics try ki thi, Bella Rosa best hai. Technology latest hai, products genuine hain, results real hain.",
+  "Acne scars jo saalon se the, ab bahut fade ho gaye hain Bella Rosa ke treatment se. Completely satisfied hoon.",
+  "OxyGeneo aur Korean Glass facial ne skin mein jo glow laaya hai woh pehle kabhi nahi tha. Bella Rosa forever.",
+  "Cleanliness, expertise, genuine products aur real results, Bella Rosa mein sab kuch hai. 5 star bilkul sahi hai.",
+  "Pehli consultation mein hi Albina ma'am ne poori skin history li aur ekdum sahi treatment plan banaya.",
+  "Bella Rosa sirf treatment nahi karti, apni skin ke baare mein educate bhi karti hai. Har session mein kuch naya sikha.",
+  "Face lifting treatment itni well-done thi ki meri skin tighten ho gayi aur glow bhi aayi. Bahut happy hoon.",
+  "Slimming sessions bhi try ki hain yahan, results achhe hain aur team bahut supportive aur motivating hai.",
+  "Varanasi mein Bella Rosa se behtar skin clinic dhundhna bakwas hai. Yahan sab kuch hai jo chahiye skin ke liye.",
+  "Albina ma'am ki skin ke baare mein knowledge aur passion clearly feel hoti hai, bahut rare combination hai.",
+  "Bella Rosa ne mujhe woh skin di hai jo maine kabhi expect nahi ki thi. Genuinely life-changing experience.",
+  "Itne saalon ki skin ki takleef Bella Rosa ne thode hi waqt mein address kar li. Extraordinary work.",
+  "Jo bhi Varanasi mein hai aur skin ya hair ki problem hai, seedha Bella Rosa jao. Baaki sab time waste hai."
+];
+
+var TWO_PART_A = [
+  "Bella Rosa is the most professional skincare clinic I have visited in Varanasi.",
+  "Have been going to Bella Rosa for the past year and it has completely changed my skin.",
+  "My beauty journey truly began when I found Bella Rosa in Varanasi.",
+  "Albina ma'am at Bella Rosa is one of the most knowledgeable skin professionals I have met.",
+  "Visited Bella Rosa after trying several other clinics that gave disappointing results.",
+  "A friend's recommendation led me to Bella Rosa and it turned out to be life-changing for my skin.",
+  "Cannot imagine going back to any other skincare clinic after experiencing Bella Rosa.",
+  "First visited Bella Rosa for their HydraFacial and ended up booking a complete treatment plan.",
+  "The skincare market in Varanasi has many options but Bella Rosa is in a completely different league.",
+  "Have been recommending Bella Rosa to every person who asks me about my glowing skin.",
+  "Came to Bella Rosa specifically for HIFU treatment and the results exceeded all my expectations.",
+  "As someone with very sensitive skin, finding a clinic I could truly trust was difficult until Bella Rosa.",
+  "The reputation of Bella Rosa for genuine results is completely well-deserved.",
+  "Started treatment at Bella Rosa for hair fall and the improvement has been remarkable.",
+  "My skin had reached a point where nothing was working before I came to Bella Rosa.",
+  "The transformation in my complexion since visiting Bella Rosa has been noticed by everyone around me.",
+  "Bella Rosa was the third clinic I tried for my pigmentation and the first one that actually worked.",
+  "From the moment I walked into Bella Rosa, I knew this was a different kind of clinic entirely.",
+  "After years of neglecting my skin, Bella Rosa gave me a fresh start and a completely new beginning.",
+  "My sister visited Bella Rosa first and her results made me book an appointment without any hesitation.",
+  "Searched everywhere in Varanasi for a clinic with this level of expertise and Bella Rosa was the answer.",
+  "Never thought a skincare clinic in Varanasi could deliver results like the ones I have seen at Bella Rosa.",
+  "The first consultation at Bella Rosa was more thorough than anything I had experienced at any previous clinic.",
+  "Came to Bella Rosa with zero faith in skincare clinics and left as a completely converted believer.",
+  "Bella Rosa is not just a clinic, it is the best decision I have made for my skin and my confidence."
+];
+
+var TWO_PART_B = [
+  "Every single session has been professional, effective, and delivered visible improvement.",
+  "The technology, expertise, and genuine care here is unmatched by any other clinic I have tried.",
+  "Albina ma'am guided me through every step and the results have been consistently impressive.",
+  "Every product used is genuine and every procedure is done with precision and care.",
+  "The kind of personalized guidance and support here is something no other clinic in Varanasi offers.",
+  "Quality has been consistent from the first day and the results keep improving with every session.",
+  "Would not trade this clinic for anything. Complete trust and genuine satisfaction every visit.",
+  "The staff is knowledgeable, warm, and genuinely invested in seeing your skin improve.",
+  "Both the treatment quality and the overall experience here are truly exceptional.",
+  "The entire journey from consultation to treatment to aftercare is smooth and professional.",
+  "This is what a skincare clinic should look like. Honest, caring, result-driven, and modern.",
+  "No fake promises, no unnecessary upselling, no pressure, just genuine, honest skin care.",
+  "The years of expertise and the latest technology come together perfectly at Bella Rosa.",
+  "Highly recommend to every person in Varanasi who is serious about their skin and hair health.",
+  "Will keep visiting Bella Rosa for as long as I am in Varanasi. That is my honest verdict.",
+  "The results speak louder than any words I could use to describe Bella Rosa. Truly outstanding.",
+  "This level of skin care was something I associated only with big cities until I found Bella Rosa.",
+  "The clinic's commitment to genuine results over quick fixes makes all the difference in the world.",
+  "Everything from the consultation to the last session reflects the highest standard of professional care.",
+  "My skin has never been in better health and Bella Rosa deserves full credit for that transformation.",
+  "The trust I have built here over months is the reason I will never look for another skincare clinic.",
+  "The kind of personalized attention Albina ma'am gives makes you feel like the only client that matters.",
+  "This is the skincare experience everyone deserves but very few clinics in Varanasi actually provide.",
+  "Bella Rosa has earned five stars and then some with the consistent quality they deliver every single visit.",
+  "The complete package of skill, warmth, cleanliness, and results makes Bella Rosa genuinely irreplaceable."
+];
+
+var _s = Date.now();
+function rnd(){ _s=(_s*1664525+1013904223)&0xffffffff; return((_s>>>0)/4294967295); }
+function pick(a){ return a[Math.floor(rnd()*a.length)]; }
+
+var buf = [];
+var BUF_MAX = 18;
+function addBuf(t){ buf.push(t); if(buf.length>BUF_MAX) buf.shift(); }
+function inBuf(t){
+  return buf.some(function(b){
+    var wa=new Set(b.toLowerCase().split(/\s+/).slice(0,12));
+    var wb=new Set(t.toLowerCase().split(/\s+/).slice(0,12));
+    var c=0; wa.forEach(function(w){ if(wb.has(w)) c++; });
+    return c/Math.max(wa.size,wb.size,1)>0.45;
+  });
+}
+
+var reviewCount = 0;
+function useErrors(){ reviewCount++; return (reviewCount % 3 === 0); }
+
+function compose(){
+  var errs = useErrors();
+  var style = Math.floor(rnd()*14);
+
+  if(style===0){
+    var op = errs ? pick(ERR_OPENERS) : pick(VISIT_OPENERS);
+    var tr = pick(TREATMENT_OBSERVATIONS);
+    var re = errs ? pick(ERR_RESULTS) : pick(RESULTS_OBSERVATIONS);
+    var cl = errs ? pick(ERR_CLOSE) : pick(CLOSING_RECS);
+    return op+". "+tr+". "+re+". "+cl;
+  }
+  if(style===1){
+    var op = errs ? pick(ERR_OPENERS) : pick(VISIT_OPENERS);
+    var st = pick(STAFF_OBSERVATIONS);
+    var tr = pick(TRUST_AUTHENTICITY_LINES);
+    var cl = errs ? pick(ERR_CLOSE) : pick(CLOSING_RECS);
+    return op+". "+st+". "+tr+". "+cl;
+  }
+  if(style===2){
+    var op = errs ? pick(ERR_OPENERS) : pick(VISIT_OPENERS);
+    var hy = pick(HYGIENE_AMBIENCE);
+    var re = errs ? pick(ERR_RESULTS) : pick(RESULTS_OBSERVATIONS);
+    var cl = errs ? pick(ERR_CLOSE) : pick(CLOSING_RECS);
+    return op+". "+hy+". "+re+". "+cl;
+  }
+  if(style===3){
+    var op = errs ? pick(ERR_OPENERS) : pick(VISIT_OPENERS);
+    var pc = pick(PERSONALIZED_CARE_LINES);
+    var re = errs ? pick(ERR_RESULTS) : pick(RESULTS_OBSERVATIONS);
+    var cl = errs ? pick(ERR_CLOSE) : pick(CLOSING_RECS);
+    return op+". "+pc+". "+re+". "+cl;
+  }
+  if(style===4){
+    var op = errs ? pick(ERR_OPENERS) : pick(VISIT_OPENERS);
+    var hc = pick(HAIR_CARE_LINES);
+    var st = pick(STAFF_OBSERVATIONS);
+    var cl = errs ? pick(ERR_CLOSE) : pick(CLOSING_RECS);
+    return op+". "+hc+". "+st+". "+cl;
+  }
+  if(style===5){
+    var op = errs ? pick(ERR_OPENERS) : pick(VISIT_OPENERS);
+    var hy = pick(HYGIENE_AMBIENCE);
+    var st = pick(STAFF_OBSERVATIONS);
+    var cl = errs ? pick(ERR_CLOSE) : pick(CLOSING_RECS);
+    return op+". "+hy+". "+st+". "+cl;
+  }
+  if(style===6){ return pick(ONE_LINERS_EN); }
+  if(style===7){ return pick(ONE_LINERS_HI); }
+  if(style===8){ return pick(TWO_PART_A)+" "+pick(TWO_PART_B); }
+  if(style===9){
+    var op = pick(HI_OPENERS);
+    var tr = pick(HI_TREATMENT);
+    var re = pick(HI_RESULTS);
+    var cl = pick(HI_CLOSE);
+    return op+". "+tr+". "+re+". "+cl;
+  }
+  if(style===10){
+    var op = pick(HI_OPENERS);
+    var st = pick(HI_STAFF);
+    var hy = pick(HI_HYGIENE);
+    var cl = pick(HI_CLOSE);
+    return op+". "+st+". "+hy+". "+cl;
+  }
+  if(style===11){
+    var lines = [
+      "Best skincare clinic in Varanasi. "+pick(TREATMENT_OBSERVATIONS)+". "+pick(CLOSING_RECS),
+      "Bella Rosa is in a league of its own for skincare in Varanasi. "+pick(TRUST_AUTHENTICITY_LINES)+". "+pick(CLOSING_RECS),
+      pick(VISIT_OPENERS)+". "+pick(TRUST_AUTHENTICITY_LINES)+". "+pick(CLOSING_RECS),
+      pick(STAFF_OBSERVATIONS)+". "+pick(RESULTS_OBSERVATIONS)+". "+pick(CLOSING_RECS),
+      pick(PERSONALIZED_CARE_LINES)+". "+pick(TRUST_AUTHENTICITY_LINES)+". "+pick(CLOSING_RECS),
+      "Genuine treatments, advanced technology, and staff that truly cares. "+pick(CLOSING_RECS),
+      pick(HYGIENE_AMBIENCE)+". "+pick(RESULTS_OBSERVATIONS)+". "+pick(CLOSING_RECS),
+      pick(TREATMENT_OBSERVATIONS)+". "+pick(STAFF_OBSERVATIONS)+". "+pick(CLOSING_RECS)
+    ];
+    return pick(lines);
+  }
+  if(style===12){
+    var op = errs ? pick(ERR_OPENERS) : pick(VISIT_OPENERS);
+    var tr = pick(TREATMENT_OBSERVATIONS);
+    var st = pick(STAFF_OBSERVATIONS);
+    var pc = pick(PERSONALIZED_CARE_LINES);
+    var cl = errs ? pick(ERR_CLOSE) : pick(CLOSING_RECS);
+    return op+". "+tr+". "+st+". "+pc+". "+cl;
+  }
+  var tr = pick(TRUST_AUTHENTICITY_LINES);
+  var st = pick(STAFF_OBSERVATIONS);
+  var re = errs ? pick(ERR_RESULTS) : pick(RESULTS_OBSERVATIONS);
+  var cl = errs ? pick(ERR_CLOSE) : pick(CLOSING_RECS);
+  return tr+". "+st+". "+re+". "+cl;
+}
+
+function buildReview(){
+  _s = Date.now() ^ (Math.random()*0x7fffffff|0);
+  var v, n=0;
+  do { v=compose(); n++; } while(inBuf(v) && n<30);
+  addBuf(v);
+  return v;
+}
+
+var currentReview = "";
+
+function displayReview(anim){
+  var el = document.getElementById("reviewText");
+  if(anim){
+    el.classList.add("fade");
+    setTimeout(function(){
+      currentReview = buildReview();
+      el.textContent = currentReview;
+      el.classList.remove("fade");
+    },180);
+  } else {
+    currentReview = buildReview();
+    el.textContent = currentReview;
+  }
+}
+
+function refreshReview(){
+  var btn = document.getElementById("btnRefresh");
+  btn.classList.add("spinning");
+  displayReview(true);
+  setTimeout(function(){ btn.classList.remove("spinning"); },440);
+  var cb = document.getElementById("btnCopy");
+  cb.textContent = "Copy & Post on Google";
+  cb.classList.remove("success");
+  document.getElementById("hint").textContent = "Tap to copy your review, then paste it on Google.";
+}
+
+function copyAndGo(){
+  var btn = document.getElementById("btnCopy");
+  function afterCopy(){
+    btn.textContent = "Copied! Opening Google… ✓";
+    btn.classList.add("success");
+    document.getElementById("hint").textContent = "Paste it in the review box on Google. 🌸";
+    setTimeout(function(){ window.open(reviewLink,"_blank"); },900);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(currentReview).then(afterCopy).catch(fallback);
+  } else { fallback(); }
+  function fallback(){
+    var ta=document.createElement("textarea");
+    ta.value=currentReview;
+    ta.setAttribute("readonly","");
+    ta.style.cssText="position:fixed;top:0;left:0;opacity:0;pointer-events:none;";
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    try{ document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta);
+    afterCopy();
+  }
+}
+
+window.addEventListener("DOMContentLoaded",function(){ displayReview(false); });
+</script>
+</body>
+</html>
